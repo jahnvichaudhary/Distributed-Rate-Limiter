@@ -58,6 +58,10 @@ public class RateLimiterController {
     }
 
     private String resolveClient(HttpServletRequest req) {
+        System.out.println("[IP_DEBUG] remoteAddr=" + req.getRemoteAddr()
+        + ", CF-Connecting-IP=" + req.getHeader("CF-Connecting-IP")
+        + ", X-Forwarded-For=" + req.getHeader("X-Forwarded-For")
+        + ", Forwarded=" + req.getHeader("Forwarded"));
         String h = req.getHeader("X-Client-Id");
         if (h != null && !h.isBlank()) return h;
         return req.getRemoteAddr();
